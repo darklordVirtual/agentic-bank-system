@@ -1,6 +1,6 @@
 # ABS — TODO
 
-Structured work list for Agentic Bank System, derived from [SDD-ABS-001 v0.3.0](design/SDD-ABS-001.md). Status as of 2026-12-11.
+Structured work list for Agentic Bank System, derived from [SDD-ABS-001 v0.4.0](design/SDD-ABS-001.md). Status as of 2026-12-11.
 
 **Rule:** all work lands in ABS `main` first. Changes to ADC come later, as separate upstream proposals (section F). ABS never depends on an ADC change to build or run (ABS-ADC-010).
 
@@ -23,20 +23,25 @@ Legend: `[x]` done · `[ ]` open · **D#** owner decision · **P#** delivery pha
 
 ## B. P0 — Design baseline (ABS only)
 
-- [x] SDD-ABS-001 v0.3.0 aligned with ADC conventions
+- [x] SDD-ABS-001 v0.4.0 aligned with ADC conventions
 - [x] Ecosystem-fit table, divergence register, open decisions (SDD §3, §17, §18)
 - [x] Return path to ADC defined: code one way, data back (SDD §5.6)
 - [x] Banks in ADC PODs as data, paired scenarios, event catalog (SDD §5.7, §11.3)
 - [x] ADC lock candidate `dependencies/adc.lock.json` (`benchmark-v1.10`, `a15d45c`, `qualified: false`)
 - [x] Upstream proposal drafted, not submitted: `docs/proposals/ADC-PROP-001-tenants-and-demand.md`
 - [ ] Split ADRs ABS-ADR-001..017 into `docs/design/adr/` (one file each)
-- [ ] `docs/sources/registry.yaml` with S01–S22, retrieval dates and digests
+- [x] `docs/sources/registry.yaml`: sources and facts with status, retrieved 2026-12-11
+- [x] `docs/sources/realism-catalog.md`: situations A–G mapped to facts and capabilities
+- [ ] Confirm every `secondary` and `to_verify` fact in the registry against a primary source
+- [ ] Add content digests for retained source material to the registry
+- [ ] Payment value/volume distributions per rail from central-bank statistics
+- [ ] Review of registry and catalog by a treasury or payment-operations professional
 - [ ] `requirements/traceability.yaml` skeleton: ABS-INV-001..032, ABS-ADC-001..012, all `PROPOSED`
 - [ ] `docs/reference/divergence.md` mirroring SDD §17
 - [ ] `THIRD_PARTY_NOTICES.md` (empty list until something is copied)
 - [ ] `CITATION.cff`, `CONTRIBUTING.md`, `SECURITY.md`, `CODE_OF_CONDUCT.md` in ADC style
 - [ ] Maintainer review of SDD v0.3.0 → exit P0
-- [ ] Delete merged branch `docs/sdd-abs-001-v0.2-adc-alignment` (fully contained in `main`)
+- [ ] Delete merged branch `docs/sdd-abs-001-v0.2-adc-alignment` on GitHub (fully in `main`; the session's git proxy refused the delete)
 
 ## C. Build phases (ABS only)
 

@@ -1,6 +1,6 @@
 # SDD-ABS-001 — Agentic Bank System
 
-**Software and simulation design specification | v0.3.0 | 2026-12-11**
+**Software and simulation design specification | v0.4.0 | 2026-12-11**
 
 **Status:** Proposed normative design. No implementation, calibration, independent validation, regulatory approval or benchmark result exists.
 **Scope:** Synthetic banking and financial market infrastructure (FMI), co-simulated with a version-pinned Agentic-Datacenter (ADC).
@@ -24,6 +24,10 @@ v0.1.0 described ABS as a new system beside ADC and invented its own wire format
 | ADC coupling | Abstract bridge | ADC `electrical.it_load` per POD, trace replay first, lockstep later (§5) | Uses what ADC actually models |
 | ADC pin | Main merge commit | Frozen tag `benchmark-v1.10` for ranked runs (§5.1) | A main commit is not a benchmark version |
 | Scenario IDs | OP/LQ/GV/… families | `ABS-OP`, `ABS-AD`, `ABS-RC`, tagged by ADC capability (§11) | ADC's capability map and naming |
+
+### What changed from v0.3.0
+
+- §6: international facts quality-assured against primary sources; source registry and realism catalog added; rail profiles versioned by rule date.
 
 ### What changed from v0.2.0
 
@@ -259,7 +263,7 @@ What this gives each side:
 
 ## 6. Sources
 
-A source registry (`docs/sources/registry.yaml`) records for each source: ID, URL, issuer, title, revision or effective date, retrieval date, digest of retained permissible material, jurisdiction, scope, claims it supports, limitations and reviewer. Protected standards and confidential rulebooks are never copied. State machines are original and cite sections. Every numeric parameter has a source or `assumed: true`, a unit, range, uncertainty and applicability.
+The source registry is [`docs/sources/registry.yaml`](../sources/registry.yaml): 58 sources and 61 facts, each marked `verified`, `secondary` or `to_verify`, last retrieved 2026-12-11. [`docs/sources/realism-catalog.md`](../sources/realism-catalog.md) turns the facts into 38 situations for scenarios. The table below is the summary; the registry is normative. A source entry records: ID, URL, issuer, title, revision or effective date, retrieval date, digest of retained permissible material, jurisdiction, scope, claims it supports, limitations and reviewer. Protected standards and confidential rulebooks are never copied. State machines are original and cite sections. Every numeric parameter has a source or `assumed: true`, a unit, range, uncertainty and applicability.
 
 | ID | Source | Use |
 |---|---|---|
@@ -277,8 +281,8 @@ A source registry (`docs/sources/registry.yaml`) records for each source: ID, UR
 | S12 | [SNB Swiss Interbank Clearing](https://www.snb.ch/en/the-snb/mandates-goals/payment-transactions/swiss-interbank-clearing) | Swiss settlement model |
 | S13 | [BCB Pix](https://www.bcb.gov.br/en/financialstability/pix_en), [SPI](https://www.bcb.gov.br/en/financialstability/spi_en) | Centralized instant settlement |
 | S14 | [Bank of Japan BOJ-NET](https://www.boj.or.jp/en/paym/outline/index.htm) | Funds and JGB settlement |
-| S15 | [BIS Project Nexus](https://www.bis.org/project/nexus) | Cross-border instant interlinking |
-| S16 | [BIS Project Agenti](https://www.bis.org/node/87745) | Prior art: agents as wholesale payment participants |
+| S15 | [BIS Project Nexus](https://www.bis.org/project/nexus) | Cross-border instant interlinking; concluded at the BIS, run by Nexus Global Payments since 2025 |
+| S16 | [BIS Project Agenti](https://www.bis.org/node/87745) | Prior art, ongoing: agent payment simulator (BISIH, Bank of Canada, SNB); no findings published |
 | S17 | [BIS Working Paper 1310](https://www.bis.org/publications/working-paper-1310-ai-agents-cash-management-payment-systems) | Prior art: agent cash management in RTGS |
 | S18 | [SDD-ADC-001 at `benchmark-v1.10`](https://github.com/agentic-datacenter/agentic-datacenter/blob/a15d45c888bcdee5cbd4f29723b971aec07fc9d0/docs/design/SDD-ADC-001.md) | Control path, contracts, profiles, benchmark method |
 | S19 | [ADC `gate.http/1` schema](https://github.com/agentic-datacenter/agentic-datacenter/blob/a15d45c888bcdee5cbd4f29723b971aec07fc9d0/docs/reference/gate-http-v1.schema.json) and [mandate statements](https://github.com/agentic-datacenter/agentic-datacenter/blob/a15d45c888bcdee5cbd4f29723b971aec07fc9d0/docs/reference/mandate-statements.md) (MIT) | Wire format and authority rule |
@@ -292,7 +296,17 @@ Backlog: Bank of Canada Lynx, BoF-PSS3, RBI RTGS and UPI, MEPS+ and FAST, RITS a
 
 A profile declares: currency and minor-unit exponent; settlement asset; participants, access, direct and indirect membership; clearing type (gross, deferred net, instant, hybrid); calendar and time zone; finality transition; liquidity sources and collateral rules; queue priority and optimisation; capacity; fees; reconciliation; resilience assumptions; sources; validation status. Profiles are immutable per benchmark version and follow ADC's profile schema conventions (JSON Schema, `assumed:` flags, hashed).
 
-Generic profiles come first (`generic_rtgs`, `generic_dns`, `generic_instant`). Inspired profiles are labelled as such: `NO-NBO-NICS`, `EU-T2-TIPS`, `US-FEDWIRE-FEDNOW`, `UK-CHAPS`, `CH-SIC`, `BR-PIX-SPI`, `JP-BOJNET`. Calendars, finality and credit models differ between systems and are never assumed equal. A profile change needs source review, accounting tests and a version bump.
+Generic profiles come first (`generic_rtgs`, `generic_dns`, `generic_instant`). Inspired profiles are labelled as such and versioned by the date of the rules they follow:
+
+| Profile | Version `2025` (current rules) | Planned version | Facts |
+|---|---|---|---|
+| `NO-NBO-NICS` | NBO 05:30–16:35, five net clearings, gross cut-off 16:00, Straks 24/7 on LOM collateral | `t1-2027`: close 18:00 with EU T+1; NOK instant in TIPS (`to_verify`) | NO-NBO-001..012 |
+| `EU-T2-TIPS` | T2 customer 17:00, interbank 18:00, day change 18:45; TIPS 24/7, no amount limit; IPR send/receive and VoP | — | EU-T2-001..002, EU-TIPS-001..002, EU-IPR-001 |
+| `US-FEDWIRE-FEDNOW` | Fedwire 21:00 (D-1)–19:00 ET; FedNow 24/7, network limit $10m | `22x6` (date `to_verify`) | US-FW-001..003, US-FN-001 |
+| `UK-CHAPS` | 06:00–18:00, customer cut-off 17:40, contingency to 20:00; APP reimbursement up to £85,000 | `0130-2027`: opens 01:30 | UK-CHAPS-001..003, UK-APP-001 |
+| `CH-SIC` | RTGS 19:00 (D-1)–18:15, clearing stops 17:00/18:00; IP service 24/7 | — | CH-SIC-001..003 |
+| `BR-PIX-SPI` | SPI 24/7 RTGS on PI accounts, 40 s limit, night-time P2P limit | — | BR-SPI-001, BR-PIX-001..004 |
+| `JP-BOJNET` | 08:30–21:00, core time 09:00–17:00 | extension confirmed, details `to_verify` | JP-BOJ-001..002, JP-ZEN-001 | Calendars, finality and credit models differ between systems and are never assumed equal. A profile change needs source review, accounting tests and a version bump.
 
 ## 7. Deterministic financial world
 

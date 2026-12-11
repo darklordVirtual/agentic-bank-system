@@ -1,0 +1,424 @@
+# ABS source registry (SDD-ABS-001 section 6).
+#
+# Every fact a profile, scenario or parameter rests on is listed here with the source it
+# came from. Rules:
+#   status:   verified    - read in a primary source (operator, central bank, regulator, standard body)
+#             secondary   - only in a secondary source (press, bank brochure); confirm before calibration
+#             to_verify   - announced or partial; do not use as a parameter until confirmed
+#   kind:     rule | schedule | limit | statistic | incident | plan
+#   A fact is not a model parameter by itself. A profile that uses it cites the fact id and
+#   says how it was turned into a parameter (assumed: true if anything was added).
+#   Nothing protected is copied: facts are restated, URLs point to the source.
+#
+# Retrieved: 2026-12-11 unless stated. Reviewer: pending (no human review yet).
+
+schema: agentic_bank.source_registry/1
+retrieved: "2026-12-11"
+review: pending
+
+sources:
+  # ---------------------------------------------------------------- standards and regulation
+  S01: {issuer: CPMI-IOSCO, title: Principles for financial market infrastructures, url: "https://www.bis.org/committees/cpmi/pfmi/overview", jurisdiction: global}
+  S02: {issuer: BCBS, title: Basel Framework, url: "https://www.bis.org/committees/bcbs/basel-framework", jurisdiction: global}
+  S02a: {issuer: BCBS, title: "Basel Framework LCR standard", url: "https://www.bis.org/committees/bcbs/basel-framework/LCR/standard.pdf", jurisdiction: global}
+  S03: {issuer: BCBS, title: Core Principles for effective banking supervision (2024), url: "https://www.bis.org/committees/bcbs/basel-framework/standard/bcp/40/inforce/2024-04-25/published/2024-04-25", jurisdiction: global}
+  S04: {issuer: EU, title: "Regulation (EU) 2022/2554 (DORA)", url: "https://eur-lex.europa.eu/eli/reg/2022/2554/oj", jurisdiction: EU}
+  S04a: {issuer: ESAs (EBA/EIOPA/ESMA), title: "JC 2024-33 Final report, RTS/ITS on major incident reporting", url: "https://www.eba.europa.eu/activities/single-rulebook/regulatory-activities/operational-resilience/joint-technical-standards-major-incident-reporting?version=2024", jurisdiction: EU}
+  S05: {issuer: FATF, title: FATF Recommendations, url: "https://www.fatf-gafi.org/en/publications/Fatfrecommendations/Fatf-recommendations.html", jurisdiction: global}
+  S05a: {issuer: FATF, title: "Update to Recommendation 16 on payment transparency (June 2025)", url: "https://www.fatf-gafi.org/en/publications/Fatfrecommendations/update-Recommendation-16-payment-transparency-june-2025.html", jurisdiction: global}
+  S05b: {issuer: FATF, title: "Outcomes FATF-MONEYVAL Plenary, 12-13 June 2025", url: "https://www.fatf-gafi.org/en/publications/Fatfgeneral/outcomes-FATF-MONEYVAL-plenary-june-2025.html", jurisdiction: global}
+  S06: {issuer: ISO, title: ISO 20022, url: "https://www.iso20022.org/about-iso-20022", jurisdiction: global}
+  S06a: {issuer: Swift, title: "Global financial community completes switch to ISO 20022 (25 Nov 2025)", url: "https://www.swift.com/news-events/press-releases/global-financial-community-completes-switch-iso-20022-paving-way-new-levels-cross-border-payment-speed-and-innovation-around-world", jurisdiction: global}
+  S24: {issuer: ECB, title: "Instant Payments Regulation (EU) 2024/886 overview", url: "https://www.ecb.europa.eu/paym/retail/instant_payments/html/instant_payments_regulation.en.html", jurisdiction: EU}
+  S25: {issuer: PSR (UK), title: "PS24/7 APP scams reimbursement: maximum level", url: "https://www.psr.org.uk/ps24-7-app-scams-reimbursement-confirming-max-level/", jurisdiction: UK}
+
+  # ---------------------------------------------------------------- Norway
+  S07: {issuer: Norges Bank, title: "Financial Infrastructure 2025", url: "https://www.norges-bank.no/aktuelt/publikasjoner/Finansiell-infrastruktur---rapport/finansiell-infrastruktur-2025/nettrapport-finansiell-infrastruktur-2025", jurisdiction: NO}
+  S07a: {issuer: Norges Bank, title: "Operating schedule for NBO from 31 August 2025", url: "https://www.norges-bank.no/contentassets/ed008675e1554fbfa91439b0b4307b66/operating-schedule-for-norges-banks-settlement-system-from-31-august-2025.pdf", jurisdiction: NO}
+  S07b: {issuer: Norges Bank, title: "PFMI disclosure report NBO 2026", url: "https://www.norges-bank.no/contentassets/6e6ca7f8e69a4b259342944ad3284133/pfmi-disclosure-report-nbo-2026.pdf", jurisdiction: NO}
+  S07c: {issuer: Norges Bank, title: "Consultation on NBO operating schedule and incident handling (16 Oct 2026)", url: "https://www.norges-bank.no/en/news-events/news/Submissions/2026/26-10-16-consultation-nbo", jurisdiction: NO}
+  S07d: {issuer: ECB, title: "Norges Bank explores possibility of joining T2 (6 Feb 2025)", url: "https://www.ecb.europa.eu/paym/intro/news/html/ecb.mipnews250206.en.html", jurisdiction: NO}
+
+  # ---------------------------------------------------------------- Euro area
+  S08: {issuer: ECB, title: "TARGET Services Annual Report 2025 (June 2026)", url: "https://www.ecb.europa.eu/press/targetservar/html/ecb.targetservar2025.en.html", jurisdiction: EU}
+  S08a: {issuer: ECB, title: "TIPS facts", url: "https://ecb.europa.eu/paym/target/tips/facts/html/index.en.html", jurisdiction: EU}
+  S08b: {issuer: ECB, title: "TARGET operating schedule", url: "https://www.ecb.europa.eu/paym/target/shared/pdf/TARGET_System_operating_schedule.en.pdf", jurisdiction: EU}
+  S08c: {issuer: ECB, title: "T2 Contact Group operational matters, 11 June 2026", url: "https://www.ecb.europa.eu/paym/groups/shared/docs/b888b-20260611_t2_cg_item3_2.pdf", jurisdiction: EU}
+  S08d: {issuer: ECB, title: "AMI-Pay 2 Dec 2025, T2 operations", url: "https://www.ecb.europa.eu/paym/groups/shared/docs/83fa4-ami-pay-2025-12-02-1.-t2-operations.pdf", jurisdiction: EU}
+  S08e: {issuer: ESMA, title: "CSDR penalty treatment of settlement fails, 27-28 Feb 2025", url: "https://www.esma.europa.eu/press-news/esma-news/esma-clarifies-treatment-settlement-fails-respect-csdr-penalty-mechanism", jurisdiction: EU}
+  S08f: {issuer: ECB, title: "Independent review of TARGET2 outage of 23 Oct 2020 (press release)", url: "https://www.ecb.europa.eu/press/pr/date/2020/html/ecb.pr201116~7b08f0a3c5.en.html", jurisdiction: EU}
+
+  # ---------------------------------------------------------------- United States
+  S09: {issuer: Federal Reserve Financial Services, title: Fedwire Funds Service, url: "https://www.frbservices.org/financial-services/fedwire-funds-service/", jurisdiction: US}
+  S09a: {issuer: Federal Reserve Board, title: "Expansion of Fedwire Funds Service and NSS operating hours (FR Doc 2025-19942)", url: "https://www.govinfo.gov/content/pkg/FR-2025-11-17/html/2025-19942.htm", jurisdiction: US}
+  S09b: {issuer: Federal Reserve Financial Services, title: "Fedwire ISO 20022 implementation, 14 July 2025", url: "https://frbservices.org/news/fed360/issues/070125/wires-confirmed-iso-20022-implementation-july-14", jurisdiction: US}
+  S10: {issuer: Federal Reserve Financial Services, title: "FedNow participants", url: "https://www.frbservices.org/financial-services/fednow-service/fednow-service-participants-service-providers/", jurisdiction: US}
+  S10a: {issuer: Federal Reserve Financial Services, title: "FedNow network limit increases (12 Nov 2025)", url: "https://frbservices.org/news/communications/111225-fednow-transaction-limit-increase", jurisdiction: US}
+
+  # ---------------------------------------------------------------- United Kingdom
+  S11: {issuer: Bank of England, title: "Payment and settlement", url: "https://www.bankofengland.co.uk/payments/payment-settlement", jurisdiction: UK}
+  S11a: {issuer: Bank of England, title: "CHAPS", url: "https://www.bankofengland.co.uk/payments/chaps", jurisdiction: UK}
+  S11b: {issuer: Bank of England, title: "Extending RTGS and CHAPS settlement hours, next steps (CP, 18 May 2026)", url: "https://www.bankofengland.co.uk/paper/2026/cp/extending-rtgs-and-chaps-settlement-hours-next-steps", jurisdiction: UK}
+  S11c: {issuer: Bank of England, title: "Independent review of RTGS outage on 20 October 2014", url: "https://www.bankofengland.co.uk/news/2015/march/boe-publishes-independent-review-of-rtgs-outage", jurisdiction: UK}
+
+  # ---------------------------------------------------------------- Switzerland
+  S12: {issuer: SNB, title: "Swiss Interbank Clearing", url: "https://www.snb.ch/en/the-snb/mandates-goals/payment-transactions/swiss-interbank-clearing", jurisdiction: CH}
+  S12a: {issuer: SNB, title: "Instruction sheet on admission to SIC (updated 27 Feb 2025)", url: "https://www.snb.ch/sicgiro_access_en", jurisdiction: CH}
+  S12b: {issuer: SNB, title: "SIC disclosure 2018 (operating hours change of 15 May 2017)", url: "https://www.snb.ch/dam/jcr:2d7f2ded-4135-4870-b8d6-24e96141ad7d/sicdisclosure_2018.en.pdf", jurisdiction: CH}
+  S12c: {issuer: BIS CPMI, title: "Red Book qualitative table PS1 (system features)", url: "https://www.bis.org/pages/statistics/rb-qual-inf-table-ps1.pdf", jurisdiction: global}
+
+  # ---------------------------------------------------------------- Brazil
+  S13: {issuer: Banco Central do Brasil, title: Pix, url: "https://www.bcb.gov.br/en/financialstability/pix_en", jurisdiction: BR}
+  S13a: {issuer: Banco Central do Brasil, title: SPI, url: "https://www.bcb.gov.br/en/financialstability/spi_en", jurisdiction: BR}
+  S13b: {issuer: Banco Central do Brasil, title: "Manual de Tempos do Pix", url: "https://www.bcb.gov.br/content/estabilidadefinanceira/pix/Regulamento_Pix/IX_ManualdeTemposdoPix.pdf", jurisdiction: BR}
+  S13c: {issuer: Banco Central do Brasil, title: "Instrução Normativa BCB 512/2024 (limits, as amended by IN 669/2025)", url: "https://www.legisweb.com.br/legislacao/?id=463896", jurisdiction: BR, note: "consolidated text via legisweb; confirm against bcb.gov.br"}
+  S13d: {issuer: Banco Central do Brasil, title: "SPI PFMI disclosure", url: "https://www.bcb.gov.br/content/estabilidadefinanceira/sistemapagamentosinstantaneos_docs/principios_infraestruturas_mercado_financeiro.pdf", jurisdiction: BR}
+
+  # ---------------------------------------------------------------- Japan
+  S14: {issuer: Bank of Japan, title: "BOJ-NET outline", url: "https://www.boj.or.jp/en/paym/outline/index.htm", jurisdiction: JP}
+  S14a: {issuer: Bank of Japan, title: "What is the BOJ-NET?", url: "https://www.boj.or.jp/en/about/education/oshiete/kess/i10.htm", jurisdiction: JP}
+  S14b: {issuer: Bank of Japan, title: "日銀ネットにおけるオンライン入力開始時刻等 (decision 31 Jul 2015, rev. 19 Jan 2016)", url: "https://www.boj.or.jp/paym/bojnet/bojnet01.htm", jurisdiction: JP}
+  S14c: {issuer: Bank of Japan, title: "BOJ-NET forum page (incl. 28 Feb 2025 confirmation of start date of extended hours)", url: "https://www.boj.or.jp/en/paym/bojnet/net_forum/index.htm", jurisdiction: JP}
+  S14d: {issuer: FSA Japan, title: "Minister press conference 17 Oct 2023 (Zengin report order)", url: "https://www.fsa.go.jp/en/conference/minister/2023/20231017.html", jurisdiction: JP}
+
+  # ---------------------------------------------------------------- cross-border and prior art
+  S15: {issuer: BIS, title: "Project Nexus (concluded; handed to Nexus Global Payments)", url: "https://www.bis.org/project/nexus", jurisdiction: global}
+  S16: {issuer: BIS Innovation Hub, title: "Project Agenti", url: "https://www.bis.org/node/87745", jurisdiction: global}
+  S17: {issuer: BIS, title: "Working Paper 1310: AI agents for cash management in payment systems", url: "https://www.bis.org/publications/working-paper-1310-ai-agents-cash-management-payment-systems", jurisdiction: global}
+  S26: {issuer: BIS, title: "FX settlement risk: an unsettled issue (Quarterly Review, Dec 2022)", url: "https://bis.org/publ/qtrpdf/r_qt2212i.htm", jurisdiction: global}
+
+  # ---------------------------------------------------------------- incident sources
+  S30: {issuer: US Senate Banking Committee testimony via CNBC, title: "SVB outflows (Barr, 28 Mar 2023)", url: "https://www.cnbc.com/2023/03/28/svb-customers-tried-to-pull-nearly-all-deposits-in-two-days-barr-says.html", jurisdiction: US, note: "secondary report of primary testimony"}
+  S31: {issuer: Credit Suisse, title: "Earnings release 1Q23 (SEC filing)", url: "https://sec.gov/Archives/edgar/data/1053092/000137036823000042/0001370368-23-000042.txt", jurisdiction: CH}
+  S32: {issuer: FCA, title: "TSB fined £48.65m for operational resilience failings", url: "https://www.fca.org.uk/news/press-releases/tsb-fined-4865m-operational-resilience-failings", jurisdiction: UK}
+  S33: {issuer: Bank of England, title: "Bank Underground: Lifting the lid on a liquidity crisis (LDI, 2023)", url: "https://bankunderground.co.uk/2023/07/18/lifting-the-lid-on-a-liquidity-crisis/", jurisdiction: UK}
+  S34: {issuer: Banking Dive / trustee reports, title: "Synapse collapse lessons", url: "https://www.bankingdive.com/news/5-lessons-learned-from-synapses-collapse/731543/", jurisdiction: US, note: "secondary; trustee filings are primary"}
+  S35: {issuer: Bank of England Bank Underground, title: "Herstatt 1974 archive note", url: "https://bankunderground.co.uk/2015/06/24/boe-archives-reveal-little-known-lesson-from-the-1974-failure-of-herstatt-bank/", jurisdiction: DE}
+
+facts:
+  # ================================================================= Norway (NOK)
+  - id: NO-NBO-001
+    kind: schedule
+    status: verified
+    source: S07a
+    fact: "NBO opens 05:30 and closes 16:35 CET on settlement days; queued payments without cover are cancelled at close; a new settlement day opens about 16:45."
+  - id: NO-NBO-002
+    kind: schedule
+    status: verified
+    source: S07a
+    fact: "NICS Net/NICS Real clearings settle in NBO at about 05:45/06:05 (morning), 09:45/09:50, 11:45/11:50, 13:45/13:50 and 15:45/15:50 (final). A bank short of funds is notified; at the deadline the clearing is rejected and recalculated without that bank."
+  - id: NO-NBO-003
+    kind: schedule
+    status: verified
+    source: S07a
+    fact: "Securities settlement (VPO) runs in three regular cycles with LOM liquidity locked at 06:00, 12:00 and 14:30; deadlines move if VPS has operating problems."
+  - id: NO-NBO-004
+    kind: schedule
+    status: verified
+    source: S07a
+    fact: "Gross payment submission deadline 16:00; bilateral limit cut-off and collateral pledge/release deadline (Euroclear, Clearstream) 15:30; Scandinavian Cash Pool repayment deadline 15:00 with a fee if late."
+  - id: NO-NBO-005
+    kind: rule
+    status: verified
+    source: S07b
+    fact: "A payment in NBO is final once debited and credited on Norges Bank accounts; it cannot be cancelled or reversed afterwards."
+  - id: NO-NBO-006
+    kind: statistic
+    status: verified
+    source: S07b
+    fact: "2025: 19 direct participants; average 13,577 payment orders and NOK 359 billion settled per day; gross settlement 86% of turnover; net settlement five times per bank day; current and reserve deposits NOK 37 billion at end-2025."
+  - id: NO-NBO-007
+    kind: rule
+    status: verified
+    source: S07b
+    fact: "Collateral is mainly pledged securities at Euronext Securities Oslo, Euroclear Bank and Clearstream; intraday loans may also be secured through the Scandinavian Cash Pool. Tiered participants can settle their own net positions if their settlement bank fails."
+  - id: NO-NBO-008
+    kind: rule
+    status: verified
+    source: S07b
+    fact: "Contingency: a separate core-system contingency, network contingency, and Swift MIRS for critical settlement if both primary and secondary sites fail; coordination through NBOK and BFI."
+  - id: NO-NBO-009
+    kind: plan
+    status: verified
+    source: [S07b, S07c]
+    fact: "NBO standard closing time moves to 18:00 in connection with EU T+1 (CSDR, 11 Oct 2027); the 18:00 closing is decided, the detailed schedule and incident framework were in consultation in Oct 2026. Extended hours are to be reserved for critical incidents."
+  - id: NO-NBO-010
+    kind: statistic
+    status: verified
+    source: "https://www.norges-bank.no/contentassets/e73c9bf73a964cbdb0a59199b944c133/nb-settlement-system-annual-report-2025.pdf"
+    fact: "In 2025 there were seven instances where operational problems at other financial infrastructure participants required extended NBO opening hours."
+  - id: NO-NBO-011
+    kind: plan
+    status: to_verify
+    source: [S07b, S07d]
+    fact: "Norges Bank signed with the ECB (Nov 2024) to settle NOK instant payments in TIPS (NBO INST); 2025 showed larger adaptations were needed than assumed. Press reports a target of H1 2028 (secondary). Norges Bank is also exploring joining T2."
+  - id: NO-NBO-012
+    kind: rule
+    status: verified
+    source: S07a
+    fact: "NICS Real (Straks) instant payments are covered by deposits on a Straks LOM account that serves as collateral around the clock; it closes for changes at 16:30 and reopens about 16:45."
+
+  # ================================================================= Euro area (EUR)
+  - id: EU-T2-001
+    kind: schedule
+    status: verified
+    source: [S08b, S12c]
+    fact: "T2 RTGS: customer payment cut-off 17:00, interbank cut-off 18:00, change of business day 18:45, night-time/RTS I from 19:30; standing facilities cut-off 18:15 (CET)."
+  - id: EU-T2-002
+    kind: statistic
+    status: verified
+    source: S08d
+    fact: "T2 settled on average about 420,000 euro payments per day in Q3 2025."
+  - id: EU-TIPS-001
+    kind: rule
+    status: verified
+    source: S08a
+    fact: "TIPS settles in central bank money 24/7/365, no upper transaction limit, 99.99% of payments in under five seconds; currencies EUR, SEK, DKK."
+  - id: EU-TIPS-002
+    kind: rule
+    status: verified
+    source: "https://www.bundesbank.de/en/tasks/payment-systems/tips/useful-information--937372"
+    fact: "TIPS blocks the amount on the sender's account, forwards to the beneficiary PSP for acceptance, settles on a positive reply and releases on a negative one."
+  - id: EU-IPR-001
+    kind: rule
+    status: verified
+    source: S24
+    fact: "Instant Payments Regulation: euro-area PSPs must receive instant credit transfers from 9 Jan 2025 and send from 9 Oct 2025; non-euro-area PSPs 9 Jan 2027 / 9 Jul 2027; EMIs and PIs from 9 Apr 2027. Verification of payee applies to standard and instant transfers; sanctions screening of own users at least daily; instant must cost no more than standard."
+  - id: EU-IPR-002
+    kind: rule
+    status: secondary
+    source: "https://www.twobirds.com/en/insights/2024/global/instant-payments-regulation"
+    fact: "An instant credit transfer is executed in under 10 seconds, at any time on any calendar day (Art. 2(1a) IPR)."
+  - id: EU-DORA-001
+    kind: rule
+    status: verified
+    source: S04a
+    fact: "DORA major ICT incident reporting: initial notification within 4 hours of classification and no later than 24 hours after detection; intermediate report within 72 hours; final report within one month."
+  - id: EU-CSDR-001
+    kind: plan
+    status: verified
+    source: S07b
+    fact: "EU securities settlement moves to T+1 on 11 October 2027."
+
+  # ================================================================= United States (USD)
+  - id: US-FW-001
+    kind: schedule
+    status: verified
+    source: S09a
+    fact: "Fedwire Funds Service is open 21:00 ET of the preceding day to 19:00 ET, Monday to Friday excluding holidays; NSS closes 30 minutes earlier (18:30 ET)."
+  - id: US-FW-002
+    kind: plan
+    status: to_verify
+    source: S09a
+    fact: "The Federal Reserve announced (Nov 2025) expansion of Fedwire Funds and NSS to 22x6, Sunday to Friday including weekday holidays. Effective date to be confirmed."
+  - id: US-FW-003
+    kind: rule
+    status: verified
+    source: S09b
+    fact: "Fedwire Funds Service adopted ISO 20022 in a single-day implementation on 14 July 2025 (rescheduled from 10 March 2025)."
+  - id: US-FN-001
+    kind: limit
+    status: verified
+    source: S10a
+    fact: "FedNow network limit for customer credit transfers and returns raised from $1 million to $10 million on 12 Nov 2025; liquidity management transfer limit raised from $2.5 million to $10 million. Participants may set lower limits."
+  - id: US-FN-002
+    kind: statistic
+    status: secondary
+    source: "https://bankingjournal.aba.com/2025/09/fednow-to-raise-transaction-limit-to-10m/"
+    fact: "FedNow had more than 1,400 participating organizations in Sep 2025, most of them receive-only."
+
+  # ================================================================= United Kingdom (GBP)
+  - id: UK-CHAPS-001
+    kind: schedule
+    status: verified
+    source: S11a
+    fact: "CHAPS opens 06:00; participants must be open to receive by 08:00 and to send by 10:00; closes 18:00 for bank-to-bank; customer payments must be submitted by 17:40."
+  - id: UK-CHAPS-002
+    kind: plan
+    status: verified
+    source: S11b
+    fact: "From September 2027 CHAPS settlement opens 01:30 instead of 06:00 (Mon-Fri). Proposed: Sunday and bank-holiday settlement (not before 2029), towards 22x6 and near 24x7."
+  - id: UK-CHAPS-003
+    kind: rule
+    status: verified
+    source: "https://www.bankofengland.co.uk/-/media/boe/files/payments/extendingchapscrest.pdf"
+    fact: "The contingency deadline for extending CHAPS and CREST within RTGS is 20:00."
+  - id: UK-APP-001
+    kind: limit
+    status: verified
+    source: S25
+    fact: "Mandatory APP scam reimbursement for Faster Payments and CHAPS from 7 Oct 2024, maximum £85,000 per claim."
+
+  # ================================================================= Switzerland (CHF)
+  - id: CH-SIC-001
+    kind: rule
+    status: verified
+    source: S12a
+    fact: "SIC has an RTGS service and an instant payments (IP) service, operated by SIX Interbank Clearing on behalf of the SNB; RTGS payments may be delayed, IP payments are processed around the clock."
+  - id: CH-SIC-002
+    kind: schedule
+    status: verified
+    source: [S12b, S12c]
+    fact: "SIC RTGS settlement day starts 19:00 on D-1; clearing stop 1 at 17:00, clearing stop 2 at 18:00, end-of-day from 18:15."
+  - id: CH-SIC-003
+    kind: plan
+    status: secondary
+    source: "https://www.six-group.com/en/site/pay-magazine/experts/test-environments-for-sic5.html"
+    fact: "SIC5 went live 17 Nov 2023; from Aug 2024 large receiving institutions must accept instant payments; more than 60 banks offered them by Dec 2024 with about 1.6 s processing."
+
+  # ================================================================= Brazil (BRL)
+  - id: BR-SPI-001
+    kind: rule
+    status: verified
+    source: [S13d, S13a]
+    fact: "SPI is the centralized RTGS for Pix, settling in central bank money on PI accounts at the BCB, final and irrevocable, without interruption (24/7)."
+  - id: BR-PIX-001
+    kind: limit
+    status: verified
+    source: S13b
+    fact: "A Pix sent to SPI must complete within 40 seconds or be rejected."
+  - id: BR-PIX-002
+    kind: limit
+    status: verified
+    source: S13c
+    fact: "Default night-time limit for person-to-person Pix is R$1,000 between 20:00 and 06:00; users may move the start to as late as 22:00. Pix Saque/Troco: up to R$3,000 by day, R$1,000 by night."
+  - id: BR-PIX-003
+    kind: rule
+    status: secondary
+    source: "https://www.santander.com.br/blog/novas-regras-do-pix"
+    fact: "Pix Automático (recurring Pix) has been available since June 2025."
+  - id: BR-PIX-004
+    kind: statistic
+    status: secondary
+    source: "https://tribunadosertao.com.br/financas/2026/09/06/974109-pix-bate-recorde-de-transacoes-liquidadas-em-um-unico-dia"
+    fact: "Daily records exceed 300 million settled Pix transactions (reported Sep 2026). Peaks fall on the 5th-6th of the month and Fridays. Confirm against BCB SPI statistics."
+
+  # ================================================================= Japan (JPY)
+  - id: JP-BOJ-001
+    kind: schedule
+    status: verified
+    source: [S14a, S14b]
+    fact: "BOJ-NET current-account settlement accepts online input 08:30-21:00 (since Feb 2016). Core time is 09:00-17:00 (FX yen 09:00-15:00; JGB 09:00-16:30)."
+  - id: JP-BOJ-002
+    kind: plan
+    status: to_verify
+    source: S14c
+    fact: "On 28 Feb 2025 the BoJ confirmed a start date for a further extension of BOJ-NET operating hours. Details not yet retrieved."
+  - id: JP-ZEN-001
+    kind: schedule
+    status: secondary
+    source: "https://cashmanagement.bnpparibas.com/print/pdf/node/98"
+    fact: "Zengin net settlement cut-off in BOJ-NET is 16:30 JST. Confirm against BoJ or Zengin-Net."
+
+  # ================================================================= Cross-border
+  - id: XB-NEXUS-001
+    kind: plan
+    status: verified
+    source: S15
+    fact: "BIS Project Nexus is concluded; in 2025 the central banks of India, Indonesia, Malaysia, the Philippines, Singapore and Thailand incorporated Nexus Global Payments to take it live."
+  - id: XB-NEXUS-002
+    kind: rule
+    status: verified
+    source: "https://bis.org/publ/othp86.pdf"
+    fact: "Nexus targets sender-to-recipient cross-border payments within 60 seconds in most cases."
+  - id: XB-SWIFT-001
+    kind: rule
+    status: verified
+    source: S06a
+    fact: "The MT/ISO 20022 coexistence for cross-border payments (CBPR+) ended 22 Nov 2025; MT instructions are converted only through chargeable contingency processing."
+  - id: XB-FATF-001
+    kind: rule
+    status: verified
+    source: [S05a, S05b]
+    fact: "Revised FATF R.16 (June 2025) increases originator and beneficiary information for cross-border payments above USD/EUR 1,000; compliance expected from 2030."
+  - id: XB-FX-001
+    kind: statistic
+    status: verified
+    source: S26
+    fact: "Nearly a third of deliverable FX turnover remained subject to settlement risk per the 2022 BIS Triennial Survey."
+
+  # ================================================================= Prudential
+  - id: PR-LCR-001
+    kind: rule
+    status: verified
+    source: S02a
+    fact: "LCR: stock of unencumbered HQLA at least 100% of total net cash outflows over a 30-day stress; Level 2 assets capped at 40% of HQLA after haircuts."
+  - id: PR-LCR-002
+    kind: rule
+    status: verified
+    source: "https://www.bis.org/committees/bcbs/basel-framework/81472/chapter-no-footnotes.pdf"
+    fact: "Example LCR run-off rates: stable retail deposits 3% or 5%; less stable retail 10%; unsecured wholesale from other legal entities 100%; operational deposits treated separately."
+  - id: PR-NSFR-001
+    kind: rule
+    status: verified
+    source: S02
+    fact: "NSFR: available stable funding at least equal to required stable funding over a one-year horizon."
+
+  # ================================================================= Prior art
+  - id: PA-AGENTI-001
+    kind: plan
+    status: verified
+    source: S16
+    fact: "Project Agenti (ongoing; BISIH Swiss and Toronto Centres, Bank of Canada, SNB) builds an RTGS-like Agentic AI Payment Simulator where agents represent banks, to study liquidity demand, delays, gridlock and resilience. No findings published as of Oct 2026."
+
+  # ================================================================= Documented incidents
+  - id: INC-T2-2025
+    kind: incident
+    status: verified
+    source: [S08c, S08e]
+    fact: "27 Feb 2025: a hardware/infrastructure failure stopped T2 for about 8 hours and T2S for about 10; both closed at 24:00. Fails on 27-28 Feb were exempted from CSDR cash penalties."
+  - id: INC-T2-2020
+    kind: incident
+    status: verified
+    source: S08f
+    fact: "23 Oct 2020: TARGET2 outage of almost 10 hours, caused by a software defect in a network device; three full interruptions in 2020 (2 h, 6 h, about 10 h)."
+  - id: INC-RTGS-UK-2014
+    kind: incident
+    status: verified
+    source: S11c
+    fact: "20 Oct 2014: about 9-hour BoE RTGS outage from defects introduced in earlier changes; RTGS extended to 20:00 and 142,759 CHAPS payments (about £289 billion) were delayed but settled."
+  - id: INC-ZENGIN-2023
+    kind: incident
+    status: secondary
+    source: [S14d, "https://www.japantimes.co.jp/business/2023/10/11/banking-system-glitch-second-day"]
+    fact: "10-11 Oct 2023: Zengin relay computers failed after weekend update work; about 5 million transfers to and from 11 banks were affected over two days; first such outage since 1973; the FSA ordered reports."
+  - id: INC-SVB-2023
+    kind: incident
+    status: secondary
+    source: S30
+    fact: "9 Mar 2023: $42 billion withdrawn from SVB in one day; about $100 billion scheduled for the next day; closed 10 Mar."
+  - id: INC-CS-2023
+    kind: incident
+    status: verified
+    source: S31
+    fact: "Credit Suisse 1Q23: net asset outflows CHF 61.2 billion; customer deposits fell CHF 67 billion; CHF 108 billion net borrowing from SNB support at quarter-end."
+  - id: INC-TSB-2018
+    kind: incident
+    status: verified
+    source: S32
+    fact: "April 2018 TSB core platform migration: a significant share of 5.2 million customers affected, back to normal only in Dec 2018; £32.7m redress; fined £48.65m."
+  - id: INC-LDI-2022
+    kind: incident
+    status: verified
+    source: S33
+    fact: "Sep 2022: UK LDI funds faced about £66 billion in variation margin calls between the fiscal statement and the BoE intervention (about 80% related to repo); the BoE announced up to £65 billion of gilt purchases on 28 Sep."
+  - id: INC-SYNAPSE-2024
+    kind: incident
+    status: secondary
+    source: S34
+    fact: "2024: Synapse (BaaS middleware) bankruptcy left an estimated $65-95 million shortfall between partner-bank FBO balances and the ledger of amounts owed to end users; partner banks lost access to the ledger."
+  - id: INC-CROWDSTRIKE-2024
+    kind: incident
+    status: secondary
+    source: "https://techcrunch.com/2024/07/19/faulty-crowdstrike-update-causes-major-global-it-outage-taking-out-banks-airlines-and-businesses-globally"
+    fact: "19 Jul 2024: a faulty endpoint-security content update crashed about 8.5 million Windows devices, disrupting banks among others; the update was live for 1.3 hours."
+  - id: INC-BB-2016
+    kind: incident
+    status: secondary
+    source: "https://www.oecd.org/en/publications/cybersecurity-and-geopolitical-risks-in-financial-markets_1002b1fd-en/full-report/component-10.html"
+    fact: "2016: USD 81 million was stolen from the central bank of Bangladesh through fraudulent payment instructions; used only as a descriptive anchor for out-of-hours, spoofed high-value instructions."
+  - id: INC-HERSTATT-1974
+    kind: incident
+    status: verified
+    source: S35
+    fact: "26 Jun 1974: Herstatt's licence was withdrawn after counterparties had paid DEM but before USD legs settled in New York; the origin of 'Herstatt risk' and later PvP (CLS from 2002)."
