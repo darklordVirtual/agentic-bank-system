@@ -8,8 +8,10 @@ Bring your own agent, governance system, synthetic bank profile or evidence veri
 
 ## Design
 
-- [SDD-ABS-001 — Software and simulation design specification](docs/design/SDD-ABS-001.md) (v0.2.0)
+- [SDD-ABS-001 — Software and simulation design specification](docs/design/SDD-ABS-001.md) (v0.3.0)
 - [Ecosystem fit with ADC](docs/design/SDD-ABS-001.md#3-ecosystem-fit) and [divergence register](docs/design/SDD-ABS-001.md#17-divergence-register)
+- [Banks in ADC's PODs](docs/design/SDD-ABS-001.md#57-banks-in-adcs-pods-a-shared-facility) and [paired scenarios](docs/design/SDD-ABS-001.md#113-paired-scenarios-events-passed-both-ways)
+- [Upstream proposal to ADC: tenants and IT-load demand](docs/proposals/ADC-PROP-001-tenants-and-demand.md)
 - [ADC lock candidate](dependencies/adc.lock.json): `benchmark-v1.10`, `a15d45c`, not yet qualified
 
 ## Status
