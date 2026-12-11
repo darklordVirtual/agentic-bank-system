@@ -57,6 +57,7 @@ Build a reproducible, vendor-neutral simulator in which autonomous agents carry 
 | ABS-ADR-012 | **Coupling through ADC's IT load.** Bank services are placed on ADC PODs; service capacity is a versioned function of what the POD serves (§5.3) | Uses modelled ADC state, invents no ADC API |
 | ABS-ADR-013 | **Trace replay before lockstep.** Co-simulation starts by replaying a recorded, hashed ADC run; lockstep comes after it is qualified | Cheap, deterministic, no upstream change |
 | ABS-ADR-014 | **Finality replaces rollback.** A final settlement is never undone; the ADC rollback field becomes a compensation contract that is a new, separately authorized instruction | Settlement finality (PFMI Principle 8) |
+| ABS-ADR-015 | **Code one way, data back.** ABS depends on ADC; ADC may pin only ABS data (conformance vectors) by digest, optional and test-only (§5.6) | No release cycle between the two; same pattern as `AACP_PIN` |
 
 ## 3. Ecosystem fit
 
@@ -190,6 +191,38 @@ ADC has no contract today that changes `workload_sp_pct`. Such a contract (`it.s
 
 - ABS-ADC-008: the ABS stop controller may freeze discretionary financial commits; it cannot stop ADC protection functions. An ADC outage may stop service progress; it cannot change a final settlement.
 - ABS-ADC-009: multi-site profiles model shared dependencies, active and passive roles, replication lag, partition and recovery as an ABS service model. They do not claim that ADC models replication. A confirmed settlement stays confirmed after failover.
+
+### 5.6 Back to ADC: what flows the other way, and what is pinned
+
+ADC already pins in both directions with one project without a code cycle. ADC pins AACP's catalog **as data** (`AACP_PIN`: commit and catalog SHA-256, bytes refused if the digest differs, nothing executed), while AACP pins an ADC **commit** for its bindings. REMORA is pinned as code, but only in an optional dependency group that nothing else needs (ADC ADR 0002, `ADC-PIN-001`). ABS follows the same rule:
+
+**Code flows one way: ABS depends on ADC. Data may flow back, pinned by digest, test-only and optional.**
+
+| Direction | What | How pinned | Effect in the other project |
+|---|---|---|---|
+| ABS → ADC | ADC packages and interface files | `dependencies/adc.lock.json` (§5.1) | ABS runs on ADC |
+| ADC → ABS | Nothing at run time | — | ADC never installs, imports or runs ABS |
+| ADC → ABS, optional | ABS conformance vectors for the shared gate envelope and the finance capability IDs | Proposed `ABS_PIN`: commit and SHA-256 of `conformance/abs-vectors-v1.json`, as `AACP_PIN` | An ADC change to the wire format or capability rules that breaks ABS is seen in ADC's CI before a tag |
+
+Why not a code pin back: ADC tag N would pin ABS commit M, which pins ADC tag N−1. Each bump would need a release on both sides, and neither could be built alone. A data pin by digest cannot form that loop, because ADC reads the vectors and runs nothing of ABS.
+
+**When.** No reverse pin before ABS passes P3 (§15): until then there are no ABS vectors to pin. Until then the synergy back is by contribution, not by pin.
+
+**What ABS gives ADC, and through which channel:**
+
+| Contribution | Channel in ADC | Phase |
+|---|---|---|
+| Domain-neutral gate envelope (D5), so `gate.http/1` and the ABS profile share one schema | Upstream proposal, then an ADC ADR | P3 |
+| Contract `it.set_workload_ceiling.v1` on `workload_sp_pct` (D6) | Scenario and contract intake (ADC ADR 0059) | P4 |
+| ADC scenarios where IT load matters to a downstream service (a dropped POD as an outcome, not only lost energy) | Propose a scenario, CC-BY-4.0 (ADC ADR 0042) | P4 |
+| Finance capability IDs `respects_finality`, `resolves_unknown`, `separates_duties`, where they generalize | Proposal to ADC's capability map (ADR 0074) | P5 |
+| Bugs found in ADC through ABS | ADC issue; never patched in ABS (ABS-ADC-002) | Any |
+| Participants: a gate enrolled in ADC is checked in ABS with the same integration | Second domain in ADC's registry (D7) | P6 |
+| ABS reproduction of ADC `TRACE` runs: every ABS co-simulation re-runs an ADC scenario and checks its state hashes | Reported to ADC as an independent reproduction | P4 |
+
+- ABS-ADC-010: ABS MUST NOT require any ADC change to build or run. Every upstream proposal has an ABS fallback that is recorded (`NOT_SUPPORTED`, overlay schema).
+- ABS-ADC-011: if ADC adopts a reverse pin, ABS publishes `conformance/abs-vectors-v1.json` under MIT, with a stable schema, and changes it only through a new version file.
+- ABS-ADC-012: a reverse pin bump in ADC and an ADC pin bump in ABS are separate pull requests, each changing only its pin and lock, as ADC ADR 0002 does.
 
 ## 6. Sources
 
@@ -647,5 +680,6 @@ Where ABS departs from ADC, and why. Each entry is mirrored in `docs/reference/d
 | D8 | Jurisdiction profiles and legal mappings | P7 claims |
 | D9 | Final role and approval matrix; oracle independence review | P3, P5 |
 | D10 | External reviewers, financial-domain review, preregistered thresholds | P6 |
+| D11 | Whether ADC adopts `ABS_PIN` for ABS conformance vectors (§5.6); not before P3 | ADC-side regression check for ABS |
 
 Each open decision blocks the corresponding claim, not development of the synthetic MVP.
