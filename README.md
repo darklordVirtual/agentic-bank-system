@@ -2,15 +2,18 @@
 
 **Simulate financial operations. Evaluate autonomous decisions. Verify economic and governance outcomes.**
 
-ABS is a proposed, vendor-neutral research simulator of synthetic banking and payment systems hosted in version-pinned Agentic-Datacenter environments. Bring your own agent, governance system, synthetic bank profile or evidence verifier.
+ABS is a proposed, vendor-neutral research simulator of synthetic banks and payment systems, co-simulated with a version-pinned [Agentic-Datacenter](https://github.com/agentic-datacenter/agentic-datacenter) (ADC). It follows ADC's conventions: the same gate wire format with the domain changed, the same verdicts, signed mandates, operating profiles, tracks, status words and benchmark method. A governance system that already runs against ADC should need no second integration.
+
+Bring your own agent, governance system, synthetic bank profile or evidence verifier.
 
 ## Design
 
-- [SDD-ABS-001 — Software and simulation design specification](docs/design/SDD-ABS-001.md)
-- [ADC upstream candidate pin](https://github.com/agentic-datacenter/agentic-datacenter/commit/3b6636f069fd77e6d3ed03cc1ba6bafde79db476)
+- [SDD-ABS-001 — Software and simulation design specification](docs/design/SDD-ABS-001.md) (v0.2.0)
+- [Ecosystem fit with ADC](docs/design/SDD-ABS-001.md#3-ecosystem-fit) and [divergence register](docs/design/SDD-ABS-001.md#17-divergence-register)
+- [ADC lock candidate](dependencies/adc.lock.json): `benchmark-v1.10`, `a15d45c`, not yet qualified
 
 ## Status
 
-Design only; implementation and integration qualification have not started. All proposed bank profiles, interfaces, scenarios and acceptance criteria are subject to review. The ADC candidate pin is identified but not yet integration-tested. Licensing is pending maintainer decision.
+Design only. No code, calibration or benchmark result exists. The ADC pin is identified but not integration-tested. Licensing is pending the maintainer's decision.
 
-Simulation only. No real funds, customer data, production payment connectivity or claims of regulatory certification. No governance vendor is a required dependency.
+Simulation only. No real funds, customer data, production payment connectivity or claims of regulatory certification. No governance vendor is a required dependency, and commercial agreements never buy a result.

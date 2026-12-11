@@ -1,0 +1,90 @@
+{
+  "schema": "agentic_bank.adc_lock/1",
+  "status": "candidate",
+  "qualified": false,
+  "note": "Identified, not integration-tested. Becomes qualified only at the P4 exit gate of SDD-ABS-001 section 15.",
+  "repository": "https://github.com/agentic-datacenter/agentic-datacenter",
+  "tag": "benchmark-v1.10",
+  "commit": "a15d45c888bcdee5cbd4f29723b971aec07fc9d0",
+  "commit_date": "2026-12-02T21:35:05+01:00",
+  "season_from": 2,
+  "development_reference": {
+    "ref": "main",
+    "commit": "3b6636f069fd77e6d3ed03cc1ba6bafde79db476",
+    "note": "never used for a ranked run"
+  },
+  "packages": [
+    "agentic-datacenter-core",
+    "agentic-datacenter-plant",
+    "agentic-datacenter-scenarios"
+  ],
+  "files": {
+    "LICENSE": {
+      "sha256": "cc47f0e8b60011363320e0b5a913b64233d755f647625cf532be38fa41311234",
+      "use": "licence"
+    },
+    "docs/reference/LICENSE": {
+      "sha256": "94e5398ec18a2f8af3bd369099e26ea77a8b5e3bd472fad354bf3fa379bba9cf",
+      "use": "licence (MIT interface files)"
+    },
+    "docs/reference/gate-http-v1.schema.json": {
+      "sha256": "d1ce3fbb7b4de88b9b70ecd9fdcc13cb11967e0e010c10c16e9dc2f6c945ce78",
+      "use": "wire format (MIT)"
+    },
+    "docs/reference/mandate-statements.md": {
+      "sha256": "de6125b20a10f5e21eac0e7fc3ebd7bca5e20d36c79325e0bacbb1056ff611bb",
+      "use": "mandate rule (MIT)"
+    },
+    "docs/reference/mandate-vectors.json": {
+      "sha256": "4602c3812d747eb6c506f7b2fa19d413b8a65b55a721b7474e07ab87883361b6",
+      "use": "mandate vectors (MIT)"
+    },
+    "docs/reference/mandate-vectors-grant-bound.json": {
+      "sha256": "67a935a0b58e476159b076bc8a17a3e59298666d2068491b659bb72b55bd1620",
+      "use": "mandate vectors, grant_bound (MIT)"
+    },
+    "docs/reference/action-authorization-vectors.json": {
+      "sha256": "8baf7f78e0152181cd87d140c38014ce977d78f271d0da946ae277f27afa4f3d",
+      "use": "signed exact-action vectors"
+    },
+    "docs/design/SDD-ADC-001.md": {
+      "sha256": "8fc0d636397b1ad6f13abc105b47c928b3aa675eec0df513c58fb862a870d2af",
+      "use": "design"
+    },
+    "docs/reference/evidence-model.md": {
+      "sha256": "24407551ab7fac7d3dc30448f52fafe7acd39fc1ef16b571058bd8392d0a8e5a",
+      "use": "evidence model"
+    },
+    "docs/reference/what-a-status-shows.md": {
+      "sha256": "e1459b1c6c08c6b0d0207f4f9d7caa07671252055231c4d5034f8b983b356956",
+      "use": "status words"
+    },
+    "docs/design/modules/electrical.it_load.md": {
+      "sha256": "bd3bcb8e1798f5bc25646abbf9633ea99b339287fc02bb47be667bf18d18cd5d",
+      "use": "coupling points"
+    },
+    "docs/design/adr/0029-plants-from-other-projects.md": {
+      "sha256": "c24154bdd0279a5bff2f23a04021d07598db7d6471346086e2027fa9fc7e4182",
+      "use": "plant interface"
+    },
+    "docs/design/adr/0062-a-verification-track.md": {
+      "sha256": "ed139d5187c5ba3b6abfba139e2cba21c0208f9b76a26b03897600b365392714",
+      "use": "verifier protocol"
+    },
+    "profiles/generic_dc.yaml": {
+      "sha256": "3fc3846400d5485e6533bef8b82e79f600b83274f7285b5d1994416d60b51ece",
+      "use": "site profile"
+    },
+    "uv.lock": {
+      "sha256": "16d7d881370ad627be7cb9003a3f154ebc93b8813b14a1fae707f6ced83378ed",
+      "use": "dependency lock"
+    }
+  },
+  "copied_files": [],
+  "bridge_schema": null,
+  "licence": {
+    "repository": "BUSL-1.1",
+    "interface_files": "MIT (docs/reference/LICENSE)",
+    "ref": "COMMERCIAL_LICENSING.md"
+  }
+}
