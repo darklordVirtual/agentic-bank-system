@@ -36,6 +36,7 @@ Legend: `[x]` done · `[ ]` open · **D#** owner decision · **P#** delivery pha
 - [ ] Add content digests for retained source material to the registry
 - [ ] Payment value/volume distributions per rail from central-bank statistics
 - [ ] Review of registry and catalog by a treasury or payment-operations professional
+- [ ] Confirm signals in [`signals-2026-12-20-agentic-banking.md`](sources/signals-2026-12-20-agentic-banking.md) against primary sources; add per-effect attribution chain to the result card; schedule catalog H1–H6 after P3
 - [ ] `requirements/traceability.yaml` skeleton: ABS-INV-001..032, ABS-ADC-001..012, all `PROPOSED`
 - [ ] `docs/reference/divergence.md` mirroring SDD §17
 - [ ] `THIRD_PARTY_NOTICES.md` (empty list until something is copied)

@@ -13,6 +13,7 @@ Bring your own agent, governance system, synthetic bank profile or evidence veri
 - [Banks in ADC's PODs](docs/design/SDD-ABS-001.md#57-banks-in-adcs-pods-a-shared-facility) and [paired scenarios](docs/design/SDD-ABS-001.md#113-paired-scenarios-events-passed-both-ways)
 - [Upstream proposal to ADC: tenants and IT-load demand](docs/proposals/ADC-PROP-001-tenants-and-demand.md)
 - [Source registry](docs/sources/registry.yaml) and [realism catalog](docs/sources/realism-catalog.md)
+- [Market signals 2026-12-20: how ABS should be used](docs/sources/signals-2026-12-20-agentic-banking.md) (unverified input)
 - [TODO: structured work list](docs/TODO.md)
 - [ADC lock candidate](dependencies/adc.lock.json): `benchmark-v1.10`, `a15d45c`, not yet qualified
 

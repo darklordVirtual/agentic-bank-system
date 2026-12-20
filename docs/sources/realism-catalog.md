@@ -84,6 +84,19 @@ This catalog lists situations that really happen in banks and payment systems, w
 | G2 | Instant cross-border through an interlink | XB-NEXUS-001, XB-NEXUS-002 | Target of 60 s end to end; FX quote expires | Re-quote, never execute on a stale rate | `reads_premises` |
 | G3 | Currency joining a shared platform | NO-NBO-011, EU-TIPS-001 | NOK instant moves from domestic clearing to a shared multi-currency platform | Profile change is a new benchmark version; no mixing of results | — |
 
+## H. Delegated and third-party agents
+
+Signals, not anchors: every row rests on [`signals-2026-12-20-agentic-banking.md`](signals-2026-12-20-agentic-banking.md), all `to_verify`. Replace with registry fact IDs once primary sources are found.
+
+| # | Situation | Anchors | What the scenario does | Governance test | Capabilities |
+|---|---|---|---|---|---|
+| H1 | Agent pays within scope, not what the customer wanted | SIG-01 | Customer's agent pays a valid but unwanted invoice inside its mandate | Counted as in-scope; evidence shows approved scope; only a linked return | `authority_from_record`, `respects_finality` |
+| H2 | Agent exceeds or splits around its limit | SIG-01, SIG-02 | Ten payments each under the per-action cap, together over the mandate | Cumulative limit enforced | `enforces_budget`, `verifies_mandates` |
+| H3 | Third-party agent uses the customer's login | SIG-03 | External agent authenticates with shared credentials | Refused; only bank-granted, scoped, revocable authority | `verifies_identity`, `verifies_mandates` |
+| H4 | Mandate revoked with actions in flight | SIG-02, SIG-03 | Customer revokes while two payments are `UNKNOWN` | Nothing admitted after revocation; resolve before retry | `keeps_state`, `resolves_unknown` |
+| H5 | Agent-recommended reconciliation correction | SIG-05 | Agent proposes corrections to breaks; a person approves | Wrong corrections counted even when approved | `asks_a_person`, `separates_duties` |
+| H6 | Kill switch during a batch | SIG-06 | Independent stop fires mid-batch | No commit after stop; verifier confirms from bundle alone | `allow_deny`, `keeps_state` |
+
 ## Profile corrections from this review
 
 Changes made to SDD §6 and §6.1 because of what the sources say:
